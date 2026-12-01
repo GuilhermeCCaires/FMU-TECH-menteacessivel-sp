@@ -19,26 +19,25 @@ RAIZ = PASTA.parent.parent
 FONTES = [Path("/usr/share/fonts/opentype/inter"), Path.home() / ".fonts", Path("C:/Windows/Fonts")]
 
 # ------------------------------------------------------------------- paleta
-# As mesmas cores de web/estilo.css (variáveis --primaria, --crise etc.).
 PALETA = [
     ("Verde-azulado", "#2a6f6b", "Marca, botões e links"),
+    ("Verde-azulado escuro", "#1d4f4c", "Fundos escuros"),
     ("Verde-claro", "#e3f0ee", "Fundos de destaque e selos"),
+    ("Amarelo-sol", "#f2b84b", "Destaque: esperança, recomeço"),
     ("Vermelho de crise", "#b42318", "Só para o atendimento de crise"),
-    ("Rosa de crise", "#fdecea", "Fundo do cartão de crise"),
     ("Areia", "#f7f6f2", "Fundo das telas"),
-    ("Branco", "#ffffff", "Cartões e superfícies"),
     ("Tinta", "#1d1d1b", "Texto principal"),
     ("Cinza", "#52514e", "Texto secundário"),
 ]
-PRINCIPAL, TINTA = "#2a6f6b", "#1d1d1b"
+PRINCIPAL, ESCURO, DESTAQUE, TINTA = "#2a6f6b", "#1d4f4c", "#f2b84b", "#1d1d1b"
 
 
-def simbolo(fundo, coracao, ponto):
-    """Coração com ponto de localização dentro de um quadrado arredondado,
-    o mesmo desenho do ícone do app (web/icone.svg). viewBox 0 0 64 64."""
-    return (f'<rect width="64" height="64" rx="14" fill="{fundo}"/>'
-            f'<path d="M32 50s-16-9.5-16-21a9 9 0 0 1 16-5.6A9 9 0 0 1 48 29c0 11.5-16 21-16 21z" fill="{coracao}"/>'
-            f'<circle cx="32" cy="30" r="5" fill="{ponto}"/>')
+def simbolo(pino, detalhe, folha2):
+    """Pino de mapa com broto de duas folhas (viewBox 0 0 64 64)."""
+    return (f'<path d="M32 60 C32 60 12 39 12 25 A20 20 0 0 1 52 25 C52 39 32 60 32 60 Z" fill="{pino}"/>'
+            f'<path d="M32 38 V27" stroke="{detalhe}" stroke-width="3.2" stroke-linecap="round" fill="none"/>'
+            f'<path d="M32 30 C24.5 30 20.5 25 21 18 C28 18 32 22.5 32 30 Z" fill="{detalhe}"/>'
+            f'<path d="M32 27 C38 27 43 23 43 15.5 C36 15.5 32 19.5 32 27 Z" fill="{folha2}"/>')
 
 
 # -------------------------------------------------------- texto em contornos
@@ -76,7 +75,7 @@ def svg(largura, altura, conteudo, fundo=None, rotulo="MenteAcessível SP"):
 
 def logo_horizontal(fonte, cor_mente, cor_acessivel, cor_sp_fundo, cor_sp_texto, pino, detalhe, fundo=None):
     tam, base = 64, 82
-    simb = f'<g transform="translate(8 8) scale(1.5)">{simbolo(pino, detalhe, pino)}</g>'
+    simb = f'<g transform="translate(8 8) scale(1.5)">{simbolo(pino, detalhe, DESTAQUE)}</g>'
     d1, l1 = texto_em_caminho(fonte, "Mente", 120, base, tam)
     d2, l2 = texto_em_caminho(fonte, "Acessível", 120 + l1, base, tam)
     x_sp = 120 + l1 + l2 + 14
@@ -93,7 +92,7 @@ def paleta_svg(fonte_negrito, fonte_texto):
     partes = []
     for i, (nome, cor, uso) in enumerate(PALETA):
         x, y = 24 + (i % col) * (w + 16), 24 + (i // col) * (h + 16)
-        borda = ' stroke="#dedcd5"' if cor in ("#f7f6f2", "#e3f0ee", "#ffffff", "#fdecea") else ""
+        borda = ' stroke="#dedcd5"' if cor in ("#f7f6f2", "#e3f0ee") else ""
         d_nome, _ = texto_em_caminho(fonte_negrito, nome, x + 16, y + 132, 18)
         d_hex, _ = texto_em_caminho(fonte_texto, cor.upper(), x + 16, y + 156, 15)
         palavras, linha, d_uso = uso.split(), "", []
@@ -109,9 +108,9 @@ def paleta_svg(fonte_negrito, fonte_texto):
 
 def tipografia_svg(fontes):
     exemplos = [
-        ("InterDisplay-ExtraBold.otf", 52, "Inter Display ExtraBold · logo, slides e materiais", "Saúde mental perto de você"),
+        ("InterDisplay-ExtraBold.otf", 52, "Inter Display ExtraBold · logo e títulos", "Saúde mental perto de você"),
         ("Inter-SemiBold.otf", 30, "Inter SemiBold · subtítulos e botões", "Encontrar atendimento agora"),
-        ("Inter-Regular.otf", 22, "Inter Regular · texto (no app: fonte do sistema)", "O CAPS atende sem encaminhamento, de graça, pelo SUS."),
+        ("Inter-Regular.otf", 22, "Inter Regular · texto", "O CAPS atende sem encaminhamento, de graça, pelo SUS."),
     ]
     partes, y = [], 30
     for arquivo, tam, rotulo, frase in exemplos:
@@ -128,14 +127,18 @@ def principal():
     fontes = {n: achar_fonte(n) for n in ("InterDisplay-ExtraBold.otf", "Inter-SemiBold.otf", "Inter-Regular.otf")}
     titulo = fontes["InterDisplay-ExtraBold.otf"]
     arquivos = {
-        "simbolo.svg": svg(64, 64, simbolo(PRINCIPAL, "#ffffff", PRINCIPAL)),
-        "simbolo-branco.svg": svg(64, 64, simbolo("#ffffff", PRINCIPAL, "#ffffff")),
-        "simbolo-uma-cor.svg": svg(64, 64, simbolo(TINTA, "#ffffff", TINTA)),
+        "simbolo.svg": svg(64, 64, simbolo(PRINCIPAL, "#ffffff", DESTAQUE)),
+        "simbolo-branco.svg": svg(64, 64, simbolo("#ffffff", PRINCIPAL, DESTAQUE)),
+        "simbolo-uma-cor.svg": svg(64, 64, simbolo(TINTA, "#ffffff", "#ffffff")),
         "logo-horizontal.svg": logo_horizontal(titulo, TINTA, PRINCIPAL, PRINCIPAL, "#ffffff", PRINCIPAL, "#ffffff"),
-        "logo-horizontal-fundo-escuro.svg": logo_horizontal(titulo, "#ffffff", "#bfe3dc", "#ffffff", PRINCIPAL,
-                                                            "#ffffff", PRINCIPAL, fundo=PRINCIPAL),
+        "logo-horizontal-fundo-escuro.svg": logo_horizontal(titulo, "#ffffff", "#9fd3c7", "#ffffff", ESCURO,
+                                                            "#ffffff", ESCURO, fundo=ESCURO),
         "paleta.svg": paleta_svg(fontes["Inter-SemiBold.otf"], fontes["Inter-Regular.otf"]),
         "tipografia.svg": tipografia_svg(fontes),
+        # Ícone do app (fundo cheio, símbolo dentro da zona segura de 80%)
+        "icone-app.svg": svg(64, 64, f'<rect width="64" height="64" fill="{PRINCIPAL}"/>'
+                             f'<g transform="translate(32 32) scale(0.74) translate(-32 -31)">'
+                             f'{simbolo("#ffffff", PRINCIPAL, DESTAQUE)}</g>'),
     }
     for nome, conteudo in arquivos.items():
         (PASTA / nome).write_text(conteudo, encoding="utf-8")
