@@ -496,10 +496,10 @@ Os testes cobrem:
 
 | Integrante | GitHub | Papel no projeto |
 | --- | --- | --- |
-| Guilherme Carvalho Caires | 3098267 | 
-| Erik Veiga Silva Leite| 3181822 |
-| Arthur Santo | 3193910 | 
-| Christian | 3089877 | 
+| Guilherme Carvalho Caires | 3098267 | Coleta do CNES e do IBGE (etl/, dados/); conferir os municípios que aparecem sem CAPS; números e fontes do problema; entrega Descrição do problema | 
+| Erik Veiga Silva Leite| 3181822 | Telas do app (web/): início, busca, ficha, "Como chegar"; prints do README; gravar e editar o vídeo; operar o app na demonstração ao vivo |
+| Arthur Santo | 3193910 | Busca e ranking (app/busca.py, app/kdtree.py), indicador de cobertura e painel (app/cobertura.py, web/painel.*), testes (tests/); entrega Proposta de solução (parte técnica) | 
+| Christian | 3089877 | README, identidade visual (docs/identidade/), slides, pitch inicial; dono do repositório (convida os colegas, deixa público, revisa os pull requests) |
 
 
 ## Fontes dos números citados
