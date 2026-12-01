@@ -1,3 +1,0 @@
-# O projeto usa apenas a biblioteca padrão do Python 3.10+.
-# Nada para instalar. (Opcional, se preferir pytest para rodar os testes:)
-# pytest
