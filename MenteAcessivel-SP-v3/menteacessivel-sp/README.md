@@ -434,13 +434,6 @@ Exemplo: `/buscar?perfil=infantojuvenil&acao=localizacao`.
 - O servidor `http.server` é bom para desenvolvimento e piloto. Para produção, use
   um servidor WSGI/ASGI atrás de HTTPS.
 
-## Próximos passos sugeridos
-
-1. Cruzar com o arquivo de habilitações do CNES (HB) para confirmar a modalidade dos CAPS.
-2. Usar o tempo de trajeto (a pé ou de transporte) no ranking, e não só a distância em linha reta.
-3. Migrar para PostgreSQL + PostGIS quando houver vários usuários simultâneos.
-4. Tela de moderação dos reportes colaborativos.
-5. Revisão do conteúdo de crise por profissional de saúde mental antes de publicar.
 
 
 ## Identidade visual
@@ -498,21 +491,16 @@ Os testes cobrem:
 - o acesso pelo celular;
 - o modo demonstração.
 
-## Apresentação
-
-- [Roteiro do pitch (5 min)](docs/roteiro-pitch.md)
-- [Roteiro do vídeo de demonstração (3 min)](docs/roteiro-video.md)
 
 ## Equipe
 
 | Integrante | GitHub | Papel no projeto |
 | --- | --- | --- |
-| [NOME 1] | [@usuario1] | [ex.: coleta de dados e backend] |
-| [NOME 2] | [@usuario2] | [ex.: frontend e identidade visual] |
-| [NOME 3] | [@usuario3] | [ex.: algoritmos de busca e testes] |
-| [NOME 4] | [@usuario4] | [ex.: painel analítico, pitch e documentação] |
+| Guilherme Carvalho Caires | 3098267 | 
+| Erik Veiga Silva Leite| 3181822 |
+| Arthur Santo | 3193910 | 
+| Christian | 3089877 | 
 
-Como cada integrante contribui no repositório: [CONTRIBUINDO.md](CONTRIBUINDO.md).
 
 ## Fontes dos números citados
 
